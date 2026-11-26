@@ -69,6 +69,7 @@ def ensure_requests_installed():
 def main():
     api_key_arg = get_arg("--api-key")
     username_arg = get_arg("--username")
+    interactive = "--interactive" in sys.argv
 
     created_dirs = []
     for rel in REQUIRED_DIRS:
@@ -92,12 +93,19 @@ def main():
         created_files.append(extract_file)
 
     key_file = os.path.join(BASE_DIR, "config", "shopanalytics_key.txt")
+    user_file = os.path.join(BASE_DIR, "config", "vitrine_username.txt")
+
+    if interactive:
+        if not api_key_arg and (not os.path.exists(key_file) or not open(key_file, encoding="utf-8").read().strip()):
+            api_key_arg = input("Cole sua API Key do ShopAnalytics: ").strip()
+        if not username_arg and (not os.path.exists(user_file) or not open(user_file, encoding="utf-8").read().strip()):
+            username_arg = input("Informe seu username da vitrine no ShopAnalytics: ").strip()
+
     if api_key_arg:
         with open(key_file, "w", encoding="utf-8") as f:
             f.write(api_key_arg + "\n")
         created_files.append(key_file)
 
-    user_file = os.path.join(BASE_DIR, "config", "vitrine_username.txt")
     if username_arg:
         with open(user_file, "w", encoding="utf-8") as f:
             f.write(username_arg + "\n")

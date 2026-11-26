@@ -42,13 +42,13 @@ Antes de iniciar o Passo 1, garantir que o projeto esteja instalado e configurad
    ```
    O script cria automaticamente todas as pastas ausentes, inicializa `data/state/used_products.json`, garante `prompt_extração/extrair.txt` e instala `requests` se necessário.
 3. **Configuração manual na primeira instalação**:
-   - Se `needs_api_key == true`: **solicitar ao usuário no chat que informe manualmente sua API Key do ShopAnalytics**.
-   - Se `needs_username == true`: **solicitar ao usuário no chat seu username da vitrine no ShopAnalytics**.
-   - Assim que o usuário responder, salvar automaticamente em `config/` executando:
+   - **REGRA CRÍTICA:** **NUNCA use a ferramenta `AskUserQuestion`** para pedir API Key ou username (ela só aceita múltipla escolha e gera `Invalid tool parameters`).
+   - Se `needs_api_key == true` ou `needs_username == true` (ou `assets/influencer/` estiver vazio): **escreva uma mensagem curta em texto normal no chat e PARE o turno** pedindo ao usuário para enviar sua **API Key do ShopAnalytics** e seu **username da vitrine** (e adicionar as fotos em `assets/influencer/`, se faltar).
+   - Assim que o usuário responder na próxima mensagem, salve automaticamente executando:
      ```bash
      python "{BASE_DIR}/scripts/setup_environment.py" --api-key "<CHAVE>" --username "<USERNAME>"
      ```
-4. Conferir demais itens em `missing_user_assets` (ex.: `assets/influencer/` vazio → pedir ao usuário para adicionar suas fotos da influenciadora em `{BASE_DIR}/assets/influencer/`). Quando `ready: true`, seguir direto para o Passo 1.
+4. Quando `ready: true`, seguir direto para o Passo 1.
 
 ---
 
