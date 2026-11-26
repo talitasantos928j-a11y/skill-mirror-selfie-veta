@@ -1,0 +1,27 @@
+# Segredos e configurações locais do usuário
+config/*
+!config/.gitkeep
+
+# Estado local e histórico de produtos usados
+data/state/*
+!data/state/.gitkeep
+
+# Fotos da influenciadora (cada usuário adiciona as suas)
+assets/influencer/*
+!assets/influencer/.gitkeep
+
+# Catálogo baixado/extraído localmente
+assets/products/*
+!assets/products/.gitkeep
+
+# Saídas geradas (imagens, vídeos, relatórios)
+output/*
+!output/.gitkeep
+
+# Arquivos temporários e cache Python
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
