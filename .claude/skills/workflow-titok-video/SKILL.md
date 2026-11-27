@@ -5,6 +5,8 @@ description: Workflow plug-and-play em escala para criar vídeos de moda 9:16 no
 
 # Workflow Titok Video - Veta IA
 
+> **IDIOMA OBRIGATÓRIO:** Toda interação, instalação, perguntas ao usuário e mensagens de status devem ser feitas **exclusivamente em Português do Brasil (`pt-BR`)**.
+
 Pipeline preparado para **execução em escala** e **instalação automática em qualquer PC** (mesmo sem clonar repositório): cada produto nasce isolado em `{BASE_DIR}/assets/products/{PRODUCT_ID}/` (catálogo permanente) e `{BASE_DIR}/output/{PRODUCT_ID}/` (produção completa).
 
 ## Estrutura de Pastas (Em Escala)
@@ -26,21 +28,32 @@ Base padrão (`{BASE_DIR}`): `~/Titok` (ou variável de ambiente `TITOK_BASE_DIR
 
 ---
 
-## Passo 0: Auto-Instalação e Verificação do Ambiente
+## Passo 0: Auto-Instalação e Verificação do Ambiente (Em Português)
 
-Antes de iniciar o Passo 1, executar `setup_environment.py` a partir da **pasta desta própria skill** (`<SKILL_DIR>/scripts/setup_environment.py`) ou de `{BASE_DIR}/scripts/setup_environment.py`:
+Antes de qualquer coisa, executar `setup_environment.py` a partir da **pasta desta própria skill** (`<SKILL_DIR>/scripts/setup_environment.py`) ou de `{BASE_DIR}/scripts/setup_environment.py`:
 
 ```bash
 python "<SKILL_DIR>/scripts/setup_environment.py"
 ```
 
-O script faz a **auto-instalação completa** automaticamente (mesmo sem o usuário ter o repositório):
-- Resolve `{BASE_DIR}` (`~/Titok` ou `TITOK_BASE_DIR`) e cria todas as pastas necessárias.
-- Copia os 4 scripts (`scripts/*.py`) e os prompts padrão (`prompt_extração/extrair.txt` e `workspace/prompts/{Gancho,Corpo,CTA}/*.txt`) de dentro do pacote da skill para `{BASE_DIR}` (sem sobrescrever prompts já customizados).
-- Inicializa `data/state/used_products.json` e instala `requests` se ausente.
-- Retorna JSON com `base_dir`, `ready` e `missing_user_assets`.
+O script cria automaticamente a estrutura em `{BASE_DIR}` (`~/Titok` ou `TITOK_BASE_DIR`), copia os 4 scripts e os prompts padrão, inicializa `data/state/used_products.json`, garante `requests` instalado e retorna JSON com `base_dir`, `pronto`, `primeira_instalacao` e `pendencias`.
 
-Se `ready == false`, informar ao usuário exatamente os itens em `missing_user_assets` (ex.: salvar a chave em `config/shopanalytics_key.txt` e colocar ao menos 1 foto da influenciadora em `assets/influencer/`) e aguardar. Se `ready == true`, usar o `base_dir` retornado nos passos seguintes.
+### Fluxo Obrigatório na 1ª Instalação (NÃO iniciar o Passo 1!)
+Se `pronto == false` ou `primeira_instalacao == true`, realizar **APENAS a instalação e configuração**, **SEM executar o Passo 1**, seguindo exatamente esta ordem em **Português do Brasil**:
+
+1. **1º — Solicitar o `username` da vitrine** (se pendente):
+   - Perguntar ao usuário em português qual é o **username da vitrine** dele no ShopAnalytics (ex.: `thaianveta`).
+   - Aguardar a resposta e salvar o valor em `{BASE_DIR}/config/vitrine_username.txt`.
+2. **2º — Depois solicitar a API Key do ShopAnalytics** (se pendente):
+   - Somente **após** receber e salvar o username da vitrine, perguntar ao usuário em português pela **API Key do ShopAnalytics**.
+   - Aguardar a resposta e salvar a chave em `{BASE_DIR}/config/shopanalytics_key.txt`.
+3. **3º — Fotos da influenciadora** (se pendente):
+   - Informar em português o caminho `{BASE_DIR}/assets/influencer/` e orientar o usuário a adicionar ao menos 1 foto da influenciadora nessa pasta.
+4. **Encerrar apenas com a instalação concluída**:
+   - **NÃO iniciar o Passo 1 automaticamente** durante a instalação!
+   - Confirmar em português que a instalação foi concluída com sucesso e avisar: *"Tudo instalado e configurado! Quando quiser gerar seu primeiro vídeo, basta executar `/workflow-titok-video` novamente."*
+
+Somente quando o ambiente já estiver previamente instalado e `setup_environment.py` retornar `pronto == true` (com `primeira_instalacao == false`), seguir direto para o **Passo 1** usando o `base_dir` retornado.
 
 ---
 

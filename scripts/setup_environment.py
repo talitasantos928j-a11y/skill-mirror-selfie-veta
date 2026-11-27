@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Passo 0: Auto-instalação e verificação plug-and-play do projeto Titok.
-Funciona mesmo quando o usuário instalou apenas o pacote da skill (sem clonar repositório):
-- Usa BASE_DIR = TITOK_BASE_DIR ou ~/Titok (ex: C:/Users/<Usuario>/Titok)
+Passo 0: Auto-instalação e verificação plug-and-play do projeto Titok (em Português).
+- Usa BASE_DIR = TITOK_BASE_DIR ou ~/Titok
 - Cria toda a estrutura de pastas necessária
-- Copia automaticamente scripts/*.py, prompt_extração/extrair.txt e workspace/prompts/*
-  a partir da própria pasta da skill (sem sobrescrever arquivos já existentes do usuário)
+- Copia scripts/*.py e prompts padrão a partir da pasta da skill (sem sobrescrever customizações)
 - Inicializa data/state/used_products.json e garante o pacote Python 'requests'
-- Reporta em JSON o base_dir resolvido e eventuais itens pessoais pendentes
+- Verifica pendências na ordem:
+    1) config/vitrine_username.txt (username da vitrine)
+    2) config/shopanalytics_key.txt (API Key do ShopAnalytics)
+    3) assets/influencer/ (fotos da influenciadora)
 """
 import os
 import sys
@@ -81,21 +82,18 @@ def main():
     copied_files = []
     created_files = []
 
-    # 1. Auto-instalar scripts da skill para BASE_DIR/scripts/
     for name in BUNDLE_SCRIPTS:
         src = os.path.join(SKILL_ROOT, "scripts", name)
         dst = os.path.join(BASE_DIR, "scripts", name)
         if copy_if_needed(src, dst, overwrite=True):
             copied_files.append(dst)
 
-    # 2. Auto-instalar prompts padrão da skill (sem sobrescrever customizações do usuário)
     for rel in BUNDLE_PROMPTS:
         src = os.path.join(SKILL_ROOT, rel)
         dst = os.path.join(BASE_DIR, rel)
         if copy_if_needed(src, dst, overwrite=False):
             copied_files.append(dst)
 
-    # 3. Inicializar histórico anti-repetição
     used_file = os.path.join(BASE_DIR, "data", "state", "used_products.json")
     if not os.path.exists(used_file):
         with open(used_file, "w", encoding="utf-8") as f:
@@ -104,11 +102,27 @@ def main():
 
     requests_ok = ensure_requests_installed()
 
-    # 4. Verificar itens que dependem do usuário
-    missing_user_assets = []
+    # Verificar pendências na ordem obrigatória:
+    # 1º username da vitrine -> 2º API Key -> 3º fotos da influenciadora
+    pendencias = []
+
+    username_file = os.path.join(BASE_DIR, "config", "vitrine_username.txt")
+    if not os.path.exists(username_file) or not open(username_file, encoding="utf-8").read().strip():
+        pendencias.append({
+            "ordem": 1,
+            "campo": "vitrine_username",
+            "arquivo": username_file.replace("\\", "/"),
+            "descricao": "Username da vitrine (ex: thaianveta)",
+        })
+
     key_file = os.path.join(BASE_DIR, "config", "shopanalytics_key.txt")
     if not os.path.exists(key_file) or not open(key_file, encoding="utf-8").read().strip():
-        missing_user_assets.append(f"{key_file} (API Key do ShopAnalytics)")
+        pendencias.append({
+            "ordem": 2,
+            "campo": "shopanalytics_key",
+            "arquivo": key_file.replace("\\", "/"),
+            "descricao": "API Key do ShopAnalytics",
+        })
 
     influencer_dir = os.path.join(BASE_DIR, "assets", "influencer")
     has_influencer_imgs = any(
@@ -117,22 +131,37 @@ def main():
         for fn in files
     )
     if not has_influencer_imgs:
-        missing_user_assets.append(f"{influencer_dir} (adicione ao menos 1 foto da influenciadora)")
+        pendencias.append({
+            "ordem": 3,
+            "campo": "influencer_photos",
+            "arquivo": influencer_dir.replace("\\", "/"),
+            "descricao": "Ao menos 1 foto da influenciadora na pasta assets/influencer/",
+        })
 
     for rel in BUNDLE_PROMPTS:
         p = os.path.join(BASE_DIR, rel)
         if not os.path.exists(p) or not open(p, encoding="utf-8").read().strip():
-            missing_user_assets.append(f"{p} (prompt ausente/vazio)")
+            pendencias.append({
+                "ordem": 4,
+                "campo": "prompt_padrao",
+                "arquivo": p.replace("\\", "/"),
+                "descricao": f"Prompt ausente/vazio: {rel}",
+            })
+
+    primeira_instalacao = len(created_dirs) > 0 or len(created_files) > 0
+    pronto = len(pendencias) == 0 and requests_ok
 
     print(json.dumps({
+        "idioma": "pt-BR",
         "base_dir": BASE_DIR.replace("\\", "/"),
         "skill_root": SKILL_ROOT.replace("\\", "/"),
-        "ready": len(missing_user_assets) == 0 and requests_ok,
-        "requests_installed": requests_ok,
-        "created_dirs": created_dirs,
-        "copied_files": copied_files,
-        "created_files": created_files,
-        "missing_user_assets": missing_user_assets,
+        "pronto": pronto,
+        "primeira_instalacao": primeira_instalacao,
+        "requests_instalado": requests_ok,
+        "pastas_criadas": created_dirs,
+        "arquivos_copiados": copied_files,
+        "arquivos_criados": created_files,
+        "pendencias": pendencias,
     }, indent=2, ensure_ascii=False))
 
 if __name__ == "__main__":
