@@ -23,9 +23,15 @@ def resolve_base_dir():
         return os.path.abspath(os.environ["TITOK_BASE_DIR"])
     norm = SKILL_ROOT.replace("\\", "/").lower()
     # Se o script está rodando de dentro de uma pasta global de skill (.claude/skills, .agents/skills, etc.),
-    # usa ~/Titok como pasta de trabalho; caso contrário (repo clonado em qualquer pasta), usa a própria pasta!
+    # usa a pasta atualmente aberta no editor/terminal (cwd, ex: "Nova pasta"), evitando apenas home/raiz/system32.
     if any(marker in norm for marker in ("/.claude/skills/", "/.agents/skills/", "/.agent/skills/", "/skills/workflow-titok-video")):
-        return os.path.abspath(os.path.join(os.path.expanduser("~"), "Titok"))
+        cwd = os.path.abspath(os.getcwd())
+        home = os.path.abspath(os.path.expanduser("~"))
+        cwd_norm = cwd.replace("\\", "/").lower().rstrip("/")
+        home_norm = home.replace("\\", "/").lower().rstrip("/")
+        if cwd_norm and cwd_norm != home_norm and not cwd_norm.endswith(":/windows/system32") and len(cwd_norm) > 3:
+            return cwd
+        return os.path.abspath(os.path.join(home, "Titok"))
     return SKILL_ROOT
 
 BASE_DIR = resolve_base_dir()
