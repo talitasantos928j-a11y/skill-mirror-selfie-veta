@@ -32,10 +32,10 @@ Base padrão (`{BASE_DIR}`): `~/Titok` (ou variável de ambiente `TITOK_BASE_DIR
 
 ## Passo 0: Auto-Instalação e Verificação do Ambiente (Em Português)
 
-Antes de qualquer coisa, localizar `setup_environment.py` no workspace atual (ex.: `./scripts/setup_environment.py` ou `./skill-mirror-selfie-veta/scripts/setup_environment.py`) e executar **exatamente o caminho encontrado**:
+Antes de qualquer coisa, executar o comando abaixo no terminal — ele localiza automaticamente `setup_environment.py` (esteja na raiz `./scripts/` ou dentro de uma subpasta clonada como `./skill-mirror-selfie-veta/scripts/`) e o executa sem erro de caminho:
 
 ```bash
-python "<CAMINHO_REAL>/scripts/setup_environment.py"
+python -c "import os, subprocess, sys; found = next((os.path.join(r, 'setup_environment.py') for r, _, fs in os.walk('.') if 'setup_environment.py' in fs), None); sys.exit('setup_environment.py nao encontrado') if not found else sys.exit(subprocess.call([sys.executable, found]))"
 ```
 
 O script retorna um JSON com o caminho absoluto exato em **`base_dir`**. **REGRA CRÍTICA:** usar **exatamente o valor de `base_dir`** retornado por esse JSON como `{BASE_DIR}` em TODOS os passos seguintes (nunca inventar ou adivinhar caminhos).
