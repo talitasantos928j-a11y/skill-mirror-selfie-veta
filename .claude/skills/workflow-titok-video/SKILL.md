@@ -16,7 +16,7 @@ Base padrão (`{BASE_DIR}`): `~/Titok` (ou variável de ambiente `TITOK_BASE_DIR
 | Finalidade | Caminho (relativo a `{BASE_DIR}`) |
 |---|---|
 | API Key ShopAnalytics | `config/shopanalytics_key.txt` |
-| Username da vitrine (opcional) | `config/vitrine_username.txt` (padrão: `thaianveta`) |
+| Username da vitrine | `config/vitrine_username.txt` |
 | Prompt de extração | `prompt_extração/extrair.txt` |
 | Banco da influenciadora (read-only) | `assets/influencer/` |
 | Prompts de vídeo JSON (read-only) | `workspace/prompts/{Gancho/gancho.txt, Corpo/corpo.txt, CTA/cta.txt}` |
@@ -42,7 +42,7 @@ O script cria automaticamente a estrutura em `{BASE_DIR}` (`~/Titok` ou `TITOK_B
 Se `pronto == false` ou `primeira_instalacao == true`, realizar **APENAS a instalação e configuração**, **SEM executar o Passo 1**, seguindo exatamente esta ordem em **Português do Brasil**:
 
 1. **1º — Solicitar o `username` da vitrine** (se pendente):
-   - Perguntar ao usuário em português qual é o **username da vitrine** dele no ShopAnalytics (ex.: `thaianveta`).
+   - Perguntar ao usuário em português qual é o **username da vitrine** dele no ShopAnalytics.
    - Aguardar a resposta e salvar o valor em `{BASE_DIR}/config/vitrine_username.txt`.
 2. **2º — Depois solicitar a API Key do ShopAnalytics** (se pendente):
    - Somente **após** receber e salvar o username da vitrine, perguntar ao usuário em português pela **API Key do ShopAnalytics**.
@@ -86,7 +86,7 @@ Logo após a escolha do produto no Passo 1, adicionar o `{PRODUCT_ID}` escolhido
    ```bash
    python "{BASE_DIR}/scripts/add_to_vitrine.py" "{PRODUCT_ID}"
    ```
-   O script lê `config/shopanalytics_key.txt` e `config/vitrine_username.txt` (padrão `thaianveta`), chama `GET https://ia.shopanalytics.shop/api/top-sellers?vitrine_action=add&product_id={PRODUCT_ID}&username={USERNAME}&api_key={API_KEY}` e salva o retorno em `output/{PRODUCT_ID}/vitrine_result.json`.
+   O script lê `config/shopanalytics_key.txt` e `config/vitrine_username.txt`, chama `GET https://ia.shopanalytics.shop/api/top-sellers?vitrine_action=add&product_id={PRODUCT_ID}&username={USERNAME}&api_key={API_KEY}` e salva o retorno em `output/{PRODUCT_ID}/vitrine_result.json`.
 
 ---
 

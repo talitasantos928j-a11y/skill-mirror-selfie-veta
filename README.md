@@ -64,8 +64,8 @@ Na primeira execução de `/workflow-titok-video`, o **Passo 0** cria automatica
 
 ## Configuração inicial (apenas na 1ª vez)
 
-1. **API Key do ShopAnalytics**: crie o arquivo `~/Titok/config/shopanalytics_key.txt` contendo apenas sua chave.
-2. **Username da vitrine (opcional)**: crie `~/Titok/config/vitrine_username.txt` com seu usuário da vitrine (padrão: `thaianveta`).
+1. **Username da vitrine**: o instalador solicita primeiro e salva em `~/Titok/config/vitrine_username.txt`.
+2. **API Key do ShopAnalytics**: o instalador solicita em seguida e salva em `~/Titok/config/shopanalytics_key.txt`.
 3. **Fotos da influenciadora**: adicione ao menos 1 foto em `~/Titok/assets/influencer/` (pode organizar em subpastas como `Quarto 1/`, `Banheiro 1/`, etc.).
 
 Para testar se está tudo pronto:

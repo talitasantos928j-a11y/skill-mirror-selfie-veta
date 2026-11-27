@@ -112,7 +112,7 @@ def main():
             "ordem": 1,
             "campo": "vitrine_username",
             "arquivo": username_file.replace("\\", "/"),
-            "descricao": "Username da vitrine (ex: thaianveta)",
+            "descricao": "Username da vitrine no ShopAnalytics",
         })
 
     key_file = os.path.join(BASE_DIR, "config", "shopanalytics_key.txt")

@@ -3,7 +3,7 @@
 Passo 2: Adiciona o produto escolhido à vitrine do usuário via API ShopAnalytics.
 Uso:
     python "<BASE_DIR>/scripts/add_to_vitrine.py" <PRODUCT_ID> [USERNAME]
-Se USERNAME não for passado, lê de <BASE_DIR>/config/vitrine_username.txt (ou usa 'thaianveta').
+Se USERNAME não for passado, lê obrigatoriamente de <BASE_DIR>/config/vitrine_username.txt.
 """
 import os
 import sys
@@ -17,7 +17,6 @@ BASE_DIR = os.path.abspath(
 SHOPANALYTICS_KEY_FILE = os.path.join(BASE_DIR, "config", "shopanalytics_key.txt")
 VITRINE_USER_FILE = os.path.join(BASE_DIR, "config", "vitrine_username.txt")
 OUTPUT_DIR = os.path.join(BASE_DIR, "output")
-DEFAULT_USERNAME = "thaianveta"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 
 def resolve_username():
@@ -27,7 +26,9 @@ def resolve_username():
         u = open(VITRINE_USER_FILE, "r", encoding="utf-8").read().strip()
         if u:
             return u
-    return DEFAULT_USERNAME
+    raise SystemExit(
+        f"Username da vitrine não configurado. Salve em {VITRINE_USER_FILE} ou passe como 2º argumento."
+    )
 
 def main():
     if len(sys.argv) < 2:
