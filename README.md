@@ -1,32 +1,25 @@
-# Skill Mirror Selfie — Veta IA (`workflow-titok-video`)
+# Workflow Titok Video — Veta IA (Claude Skill)
 
-Workflow automatizado em escala para criar vídeos verticais (`9:16`) de moda para TikTok/Reels usando **ShopAnalytics** + **MCP Veta IA** (`nano_banana_2` e `veo_3_1`), pronto para uso no **Claude Desktop** e **Claude Code**.
+Skill plug-and-play preparada para **execução em escala** no **Claude Desktop** e **Claude Code**, automatizando a criação de vídeos verticais (`9:16`) de moda para TikTok/Reels usando **ShopAnalytics + MCP Veta IA**.
 
 ## O que a skill faz
 
-0. **Auto-instalação do ambiente**: cria as pastas, instala `requests`, solicita sua API Key do ShopAnalytics e seu usuário da vitrine e salva tudo em `config/`.
-1. **Busca Top Seller inédito**: consulta a API ShopAnalytics em JSON bruto, filtra peças longas/volumosas e impede repetição via histórico permanente (`data/state/used_products.json`).
-2. **Adiciona à vitrine**: adiciona automaticamente o produto escolhido à vitrine do usuário no ShopAnalytics.
-3. **Extração estilo catálogo**: isola a peça superior com `nano_banana_2` (`prompt_extração/extrair.txt`) e salva permanentemente em `assets/products/{PRODUCT_ID}/catalogo_extraido.png`.
-4. **Análise visual + Imagem combinada (`9:16`)**: analisa visualmente a peça extraída + foto da influenciadora, decide automaticamente `[MANTER]` ou `[SUBSTITUIR]` a peça inferior e gera `output/{PRODUCT_ID}/imagens/combinada.jpg`.
-5. **Geração dos 3 vídeos (`veo_3_1`)**: gera `gancho.mp4`, `corpo.mp4` e `cta.mp4` usando os prompts JSON em `workspace/prompts/` com isolamento estrito de `job_id`.
-6. **Auditoria final**: verifica se os 3 vídeos existem e são válidos; se algum faltar, regenera automaticamente apenas o que faltou.
+- **Passo 0 — Auto-instalação**: cria automaticamente toda a estrutura em `~/Titok` (ou `TITOK_BASE_DIR`), copia scripts/prompts padrão, inicializa o histórico e verifica dependências.
+- **Passo 1 — Busca inteligente sem repetição**: consulta Top Sellers (JSON bruto, sem `WebFetch`), bloqueia peças longas/volumosas automaticamente + validação visual e garante que nenhum produto se repita (`data/state/used_products.json`).
+- **Passo 2 — Vitrine**: adiciona o produto escolhido automaticamente à vitrine via API ShopAnalytics.
+- **Passo 3 — Extração estilo catálogo**: isola a peça superior (`nano_banana_2`) e salva permanentemente em `assets/products/{PRODUCT_ID}/catalogo_extraido.png`.
+- **Passo 4 — Análise visual + Imagem combinada (`9:16`)**: analisa visualmente a peça extraída e a foto da influenciadora, decide automaticamente `[MANTER]` ou `[SUBSTITUIR]` a peça inferior e gera `output/{PRODUCT_ID}/imagens/combinada.jpg`.
+- **Passo 5 — 3 Vídeos (`veo_3_1`)**: gera `gancho.mp4`, `corpo.mp4` e `cta.mp4` com isolamento estrito de `job_id` (nunca captura mídia de outros usuários).
+- **Passo 6 — Auditoria final**: verifica se os 3 vídeos foram gerados e estão íntegros; se algum faltar, regenera automaticamente apenas o faltante.
 
 ---
 
-## Instalação Rápida
+## Pré-requisitos
 
-### 1. Clonar o repositório
-```bash
-git clone https://github.com/talitasantos928j-a11y/skill-mirror-selfie-veta.git
-cd skill-mirror-selfie-veta
-```
+1. **Python 3.10+** instalado.
+2. **Node.js / npx** instalado (para o bridge do MCP `veta-ia`).
+3. **MCP `veta-ia`** configurado no Claude Desktop (**Configurações → Desenvolvedor → Editar Config**):
 
-### 2. Adicionar suas fotos da influenciadora
-Coloque as fotos da sua influenciadora dentro de `assets/influencer/` (pode organizar em subpastas como `Quarto 1/`, `Banheiro 1/`, etc.).
-
-### 3. Configurar o MCP `veta-ia` no Claude Desktop
-Em **Claude Desktop → Configurações → Desenvolvedor → Editar Config** (`claude_desktop_config.json`), adicione seu servidor MCP `veta-ia`:
 ```json
 {
   "mcpServers": {
@@ -44,6 +37,39 @@ Em **Claude Desktop → Configurações → Desenvolvedor → Editar Config** (`
 }
 ```
 
-### 4. Usar a skill
-- **Claude Code / Claude Desktop (aba Code/Cowork)**: abra a pasta clonada e execute `/workflow-titok-video`.
-- Na primeira execução, o **Passo 0** pedirá sua **API Key do ShopAnalytics** e seu **username da vitrine** e salvará automaticamente em `config/`.
+---
+
+## Como instalar via GitHub
+
+### Opção 1: `git clone` (Claude Code / Claude Desktop — aba Code/Cowork)
+
+```bash
+git clone https://github.com/talitasantos928j-a11y/skill-mirror-selfie-veta.git ~/Titok
+```
+
+1. Abra a pasta `~/Titok` no Claude Code ou Claude Desktop.
+2. Configure seus 2 itens pessoais (ver seção abaixo).
+3. Execute `/workflow-titok-video`.
+
+### Opção 2: Plugin do Claude direto do GitHub
+
+No Claude Code:
+```text
+/plugin marketplace add talitasantos928j-a11y/skill-mirror-selfie-veta
+/plugin install workflow-titok-video
+```
+Na primeira execução de `/workflow-titok-video`, o **Passo 0** cria automaticamente `~/Titok` com todos os scripts e prompts.
+
+---
+
+## Configuração inicial (apenas na 1ª vez)
+
+1. **API Key do ShopAnalytics**: crie o arquivo `~/Titok/config/shopanalytics_key.txt` contendo apenas sua chave.
+2. **Username da vitrine (opcional)**: crie `~/Titok/config/vitrine_username.txt` com seu usuário da vitrine (padrão: `thaianveta`).
+3. **Fotos da influenciadora**: adicione ao menos 1 foto em `~/Titok/assets/influencer/` (pode organizar em subpastas como `Quarto 1/`, `Banheiro 1/`, etc.).
+
+Para testar se está tudo pronto:
+```bash
+python ~/Titok/scripts/setup_environment.py
+```
+Quando retornar `"ready": true`, basta rodar `/workflow-titok-video` no Claude!

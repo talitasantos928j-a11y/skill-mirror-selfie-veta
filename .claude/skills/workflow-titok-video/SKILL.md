@@ -1,27 +1,26 @@
 ---
 name: workflow-titok-video
-description: Workflow em escala para criar vídeos de moda 9:16 no TikTok usando ShopAnalytics + Veta IA (auto-instalação via GitHub, busca sem repetição sem peças longas, adição à vitrine, catálogo de peças extraídas em assets/products/{PRODUCT_ID}, análise visual + imagem combinada 9:16, 3 vídeos Veo 3.1 e auditoria final)
+description: Workflow plug-and-play em escala para criar vídeos de moda 9:16 no TikTok usando ShopAnalytics + Veta IA (auto-instalação, busca sem repetição/sem peças longas, adição à vitrine, catálogo de peças extraídas, análise visual + imagem combinada 9:16, 3 vídeos Veo 3.1 e auditoria final)
 ---
 
 # Workflow Titok Video - Veta IA
 
-Pipeline preparado para **execução em escala** (sem sobrescrita entre produtos): cada produto já nasce isolado em `assets/products/{PRODUCT_ID}/` (catálogo permanente) e `output/{PRODUCT_ID}/` (produção completa).
+Pipeline preparado para **execução em escala** e **instalação automática em qualquer PC** (mesmo sem clonar repositório): cada produto nasce isolado em `{BASE_DIR}/assets/products/{PRODUCT_ID}/` (catálogo permanente) e `{BASE_DIR}/output/{PRODUCT_ID}/` (produção completa).
 
 ## Estrutura de Pastas (Em Escala)
 
-Repositório oficial: `https://github.com/talitasantos928j-a11y/skill-mirror-selfie-veta.git`
-`{BASE_DIR}` = pasta local do projeto (detectada automaticamente pelos scripts; ex.: pasta atual do workspace ou `~/skill-mirror-selfie-veta`).
+Base padrão (`{BASE_DIR}`): `~/Titok` (ou variável de ambiente `TITOK_BASE_DIR` — ex.: `C:/Users/Desktop/Titok`). O caminho exato é retornado no campo `base_dir` pelo Passo 0.
 
 | Finalidade | Caminho (relativo a `{BASE_DIR}`) |
 |---|---|
 | API Key ShopAnalytics | `config/shopanalytics_key.txt` |
-| Username da vitrine | `config/vitrine_username.txt` |
+| Username da vitrine (opcional) | `config/vitrine_username.txt` (padrão: `thaianveta`) |
 | Prompt de extração | `prompt_extração/extrair.txt` |
 | Banco da influenciadora (read-only) | `assets/influencer/` |
 | Prompts de vídeo JSON (read-only) | `workspace/prompts/{Gancho/gancho.txt, Corpo/corpo.txt, CTA/cta.txt}` |
 | Histórico de produtos usados | `data/state/used_products.json` (e `last_product.json`) |
 | **Catálogo permanente do produto** | `assets/products/{PRODUCT_ID}/` (`original.webp`, `catalogo_extraido.png`, `meta.json`) |
-| **Produção do produto** | `output/{PRODUCT_ID}/` (`produto_info.json`, `vitrine_result.json`, `imagens/`, `prompts_usados/`, `videos_brutos/`, `videos_audit.json`) |
+| **Produção do produto** | `output/{PRODUCT_ID}/` (`produto_info.json`, `vitrine_result.json`, `videos_audit.json`, `imagens/`, `prompts_usados/`, `videos_brutos/`) |
 
 > **Regra de escala:** não usar arquivos temporários globais que se sobrescrevem entre execuções. Todo artefato do produto é salvo diretamente em `assets/products/{PRODUCT_ID}/` e `output/{PRODUCT_ID}/`.
 
@@ -29,33 +28,19 @@ Repositório oficial: `https://github.com/talitasantos928j-a11y/skill-mirror-sel
 
 ## Passo 0: Auto-Instalação e Verificação do Ambiente
 
-Antes de iniciar o Passo 1, garantir que o projeto esteja instalado e configurado:
+Antes de iniciar o Passo 1, executar `setup_environment.py` a partir da **pasta desta própria skill** (`<SKILL_DIR>/scripts/setup_environment.py`) ou de `{BASE_DIR}/scripts/setup_environment.py`:
 
-1. **Se os scripts do projeto ainda não existirem no diretório atual**: clonar o repositório oficial automaticamente via terminal:
-   ```bash
-   git clone https://github.com/talitasantos928j-a11y/skill-mirror-selfie-veta.git
-   ```
-   E usar a pasta clonada como `{BASE_DIR}`.
-2. Executar o script de verificação/auto-instalação:
-   ```bash
-   python "{BASE_DIR}/scripts/setup_environment.py"
-   ```
-   O script cria automaticamente todas as pastas ausentes, inicializa `data/state/used_products.json`, garante `prompt_extração/extrair.txt` e instala `requests` se necessário.
-3. **Configuração manual na primeira instalação (SEMPRE em português do Brasil)**:
-   - **REGRAS CRÍTICAS:**
-     - **Comunique-se sempre em português do Brasil (pt-BR)** em todas as perguntas e avisos da instalação.
-     - **NUNCA use a ferramenta `AskUserQuestion`** para pedir username ou API Key (ela só aceita múltipla escolha e gera `Invalid tool parameters`). Envie sempre uma mensagem em texto normal e pare o turno aguardando a resposta.
-   - **Ordem obrigatória das perguntas (uma de cada vez):**
-     1. **Primeiro (`needs_username == true`)**: perguntar em português do Brasil: *"Qual é o seu username da vitrine no ShopAnalytics?"* e aguardar a resposta. Ao receber, salvar com:
-        ```bash
-        python "{BASE_DIR}/scripts/setup_environment.py" --username "<USERNAME>"
-        ```
-     2. **Depois (`needs_api_key == true`)**: perguntar em português do Brasil: *"Agora, informe a sua API Key do ShopAnalytics:"* e aguardar a resposta. Ao receber, salvar com:
-        ```bash
-        python "{BASE_DIR}/scripts/setup_environment.py" --api-key "<CHAVE>"
-        ```
-     3. Se `assets/influencer/` ainda estiver vazio, avisar em português do Brasil para o usuário adicionar as fotos da influenciadora em `{BASE_DIR}/assets/influencer/`.
-4. Quando `ready: true`, seguir direto para o Passo 1.
+```bash
+python "<SKILL_DIR>/scripts/setup_environment.py"
+```
+
+O script faz a **auto-instalação completa** automaticamente (mesmo sem o usuário ter o repositório):
+- Resolve `{BASE_DIR}` (`~/Titok` ou `TITOK_BASE_DIR`) e cria todas as pastas necessárias.
+- Copia os 4 scripts (`scripts/*.py`) e os prompts padrão (`prompt_extração/extrair.txt` e `workspace/prompts/{Gancho,Corpo,CTA}/*.txt`) de dentro do pacote da skill para `{BASE_DIR}` (sem sobrescrever prompts já customizados).
+- Inicializa `data/state/used_products.json` e instala `requests` se ausente.
+- Retorna JSON com `base_dir`, `ready` e `missing_user_assets`.
+
+Se `ready == false`, informar ao usuário exatamente os itens em `missing_user_assets` (ex.: salvar a chave em `config/shopanalytics_key.txt` e colocar ao menos 1 foto da influenciadora em `assets/influencer/`) e aguardar. Se `ready == true`, usar o `base_dir` retornado nos passos seguintes.
 
 ---
 
@@ -88,7 +73,7 @@ Logo após a escolha do produto no Passo 1, adicionar o `{PRODUCT_ID}` escolhido
    ```bash
    python "{BASE_DIR}/scripts/add_to_vitrine.py" "{PRODUCT_ID}"
    ```
-   O script lê `config/shopanalytics_key.txt` e `config/vitrine_username.txt`, chama `GET https://ia.shopanalytics.shop/api/top-sellers?vitrine_action=add&product_id={PRODUCT_ID}&username={USERNAME}&api_key={API_KEY}` e salva o retorno em `output/{PRODUCT_ID}/vitrine_result.json`.
+   O script lê `config/shopanalytics_key.txt` e `config/vitrine_username.txt` (padrão `thaianveta`), chama `GET https://ia.shopanalytics.shop/api/top-sellers?vitrine_action=add&product_id={PRODUCT_ID}&username={USERNAME}&api_key={API_KEY}` e salva o retorno em `output/{PRODUCT_ID}/vitrine_result.json`.
 
 ---
 
@@ -110,9 +95,9 @@ Antes de vestir a influenciadora, extrair apenas a peça superior e salvá-la pe
    *(Nota: se o servidor MCP não suportar `3:4`, ele faz fallback automático; pode-se usar `1:1` ou `9:16` se preferir proporção fixa).*
 3. Guardar o `job_id` exato retornado e aguardar via `mcp__veta-ia__veta_check_job({"job_id": "<MEU_JOB_ID>", "poll_only": true})` **validando `item.job_id == MEU_JOB_ID` e `status == "success"`** (ver regra de isolamento abaixo — nunca usar `batch_items[0]` às cegas).
 4. Baixar usando header `User-Agent: Mozilla/5.0` (evita `403 Forbidden`) e salvar em:
-   - `assets/products/{PRODUCT_ID}/catalogo_extraido.png` (catálogo permanente reutilizável)
-   - `output/{PRODUCT_ID}/imagens/catalogo_extraido.png` (cópia da produção)
-5. Atualizar `assets/products/{PRODUCT_ID}/meta.json` com os dados da extração (`job_id`, URLs, `generated_at`).
+   - `{BASE_DIR}/assets/products/{PRODUCT_ID}/catalogo_extraido.png` (catálogo permanente reutilizável)
+   - `{BASE_DIR}/output/{PRODUCT_ID}/imagens/catalogo_extraido.png` (cópia da produção)
+5. Atualizar `{BASE_DIR}/assets/products/{PRODUCT_ID}/meta.json` com os dados da extração (`job_id`, URLs, `generated_at`).
 6. Respeitar o intervalo de **15 segundos** antes da próxima chamada de `veta_generate_image`.
 
 ---
@@ -126,7 +111,7 @@ Antes de vestir a influenciadora, extrair apenas a peça superior e salvá-la pe
 4. Comparar com a peça inferior visível na foto da influenciadora e decidir:
    - **Compatível (`compativel: true`)**: estilo, proporção e cor harmonizam → `[MANTER]` a peça inferior original.
    - **Incompatível (`compativel: false`)**: conflito de estilo, cor ou proporção → `[SUBSTITUIR]` por uma peça inferior específica e harmoniosa (ex.: legging preta cintura alta, calça jeans reta, calça de alfaiataria preta, etc.).
-5. Salvar a seleção e o parecer visual em `output/{PRODUCT_ID}/imagens/selecao_personagem.json`.
+5. Salvar a seleção e o parecer visual em `{BASE_DIR}/output/{PRODUCT_ID}/imagens/selecao_personagem.json`.
 
 ### 4B. Gerar Imagem Combinada
 1. Montar o prompt usando a descrição fiel observada visualmente, aplicando:
@@ -144,7 +129,7 @@ Antes de vestir a influenciadora, extrair apenas a peça superior e salvá-la pe
    }
    ```
 3. Guardar o `job_id` exato retornado e aguardar `mcp__veta-ia__veta_check_job({"job_id": "<MEU_JOB_ID>", "poll_only": true})` **validando `item.job_id == MEU_JOB_ID` e `status == "success"`**.
-4. Baixar (com `User-Agent: Mozilla/5.0`) para `output/{PRODUCT_ID}/imagens/combinada.jpg` e salvar rastreabilidade em `output/{PRODUCT_ID}/imagens/combined_image_config.json`.
+4. Baixar (com `User-Agent: Mozilla/5.0`) para `{BASE_DIR}/output/{PRODUCT_ID}/imagens/combinada.jpg` e salvar rastreabilidade em `{BASE_DIR}/output/{PRODUCT_ID}/imagens/combined_image_config.json`.
 
 ---
 
@@ -152,10 +137,10 @@ Antes de vestir a influenciadora, extrair apenas a peça superior e salvá-la pe
 
 **REGRA CRÍTICA:** Ler cada arquivo `.txt` abaixo com leitura bruta e passar o **JSON inteiro exatamente como está** em `prompt`. Não resumir, não parsear, não alterar campos.
 
-Copiar os 3 prompts usados para `output/{PRODUCT_ID}/prompts_usados/` e gerar os 3 vídeos salvando direto em `output/{PRODUCT_ID}/videos_brutos/`:
-- `workspace/prompts/Gancho/gancho.txt` → `output/{PRODUCT_ID}/videos_brutos/gancho.mp4`
-- `workspace/prompts/Corpo/corpo.txt` → `output/{PRODUCT_ID}/videos_brutos/corpo.mp4`
-- `workspace/prompts/CTA/cta.txt` → `output/{PRODUCT_ID}/videos_brutos/cta.mp4`
+Copiar os 3 prompts usados para `{BASE_DIR}/output/{PRODUCT_ID}/prompts_usados/` e gerar os 3 vídeos salvando direto em `{BASE_DIR}/output/{PRODUCT_ID}/videos_brutos/`:
+- `{BASE_DIR}/workspace/prompts/Gancho/gancho.txt` → `{BASE_DIR}/output/{PRODUCT_ID}/videos_brutos/gancho.mp4`
+- `{BASE_DIR}/workspace/prompts/Corpo/corpo.txt` → `{BASE_DIR}/output/{PRODUCT_ID}/videos_brutos/corpo.mp4`
+- `{BASE_DIR}/workspace/prompts/CTA/cta.txt` → `{BASE_DIR}/output/{PRODUCT_ID}/videos_brutos/cta.mp4`
 
 Chamar `mcp__veta-ia__veta_generate_video`:
 ```json
@@ -184,7 +169,7 @@ Após finalizar o Passo 5, **sempre conferir** se todos os 3 vídeos (`gancho.mp
    O script valida se `gancho.mp4`, `corpo.mp4` e `cta.mp4` existem em `output/{PRODUCT_ID}/videos_brutos/`, têm tamanho > 100 KB e duração > 0s (via `ffprobe`, se instalado), salvando o relatório em `output/{PRODUCT_ID}/videos_audit.json`.
 2. Se `all_ok == true`: encerrar e reportar sucesso ao usuário com os caminhos dos arquivos.
 3. Se `all_ok == false` (`to_regenerate` não vazio):
-   - Gerar **apenas o(s) vídeo(s) listado(s) em `to_regenerate`** repetindo o Passo 5 para o(s) trecho(s) faltante(s)/inválido(s) (usando `output/{PRODUCT_ID}/imagens/combinada.jpg`, o prompt `.txt` integral correspondente e a regra estrita de isolamento de `job_id`).
+   - Gerar **apenas o(s) vídeo(s) listado(s) em `to_regenerate`** repetindo o Passo 5 para o(s) trecho(s) faltante(s)/inválido(s) (usando `{BASE_DIR}/output/{PRODUCT_ID}/imagens/combinada.jpg`, o prompt `.txt` integral correspondente e a regra estrita de isolamento de `job_id`).
    - Reexecutar `verify_videos.py "{PRODUCT_ID}"` após baixar, até `all_ok == true` (máximo de **2 tentativas extras** por vídeo faltante; se persistir falha no servidor, reportar qual vídeo falhou).
 
 ---

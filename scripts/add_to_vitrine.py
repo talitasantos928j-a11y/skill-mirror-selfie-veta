@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """
 Passo 2: Adiciona o produto escolhido à vitrine do usuário via API ShopAnalytics.
-Lê a chave de config/shopanalytics_key.txt e o username de config/vitrine_username.txt
-(ou aceita [USERNAME] como 2º argumento).
 Uso:
-    python scripts/add_to_vitrine.py <PRODUCT_ID> [USERNAME]
+    python "<BASE_DIR>/scripts/add_to_vitrine.py" <PRODUCT_ID> [USERNAME]
+Se USERNAME não for passado, lê de <BASE_DIR>/config/vitrine_username.txt (ou usa 'thaianveta').
 """
 import os
 import sys
@@ -12,29 +11,30 @@ import json
 import requests
 from datetime import datetime
 
-BASE_DIR = os.environ.get(
-    "TITOK_BASE_DIR",
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+BASE_DIR = os.path.abspath(
+    os.environ.get("TITOK_BASE_DIR", os.path.join(os.path.expanduser("~"), "Titok"))
 )
 SHOPANALYTICS_KEY_FILE = os.path.join(BASE_DIR, "config", "shopanalytics_key.txt")
-VITRINE_USERNAME_FILE = os.path.join(BASE_DIR, "config", "vitrine_username.txt")
+VITRINE_USER_FILE = os.path.join(BASE_DIR, "config", "vitrine_username.txt")
 OUTPUT_DIR = os.path.join(BASE_DIR, "output")
+DEFAULT_USERNAME = "thaianveta"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
+
+def resolve_username():
+    if len(sys.argv) > 2 and sys.argv[2].strip():
+        return sys.argv[2].strip()
+    if os.path.exists(VITRINE_USER_FILE):
+        u = open(VITRINE_USER_FILE, "r", encoding="utf-8").read().strip()
+        if u:
+            return u
+    return DEFAULT_USERNAME
 
 def main():
     if len(sys.argv) < 2:
         raise SystemExit("Uso: python add_to_vitrine.py <PRODUCT_ID> [USERNAME]")
 
     product_id = sys.argv[1].strip()
-    if len(sys.argv) > 2:
-        username = sys.argv[2].strip()
-    elif os.path.exists(VITRINE_USERNAME_FILE):
-        with open(VITRINE_USERNAME_FILE, "r", encoding="utf-8") as f:
-            username = f.read().strip()
-    else:
-        raise SystemExit(
-            "Username da vitrine não encontrado. Informe via argumento ou salve em config/vitrine_username.txt."
-        )
+    username = resolve_username()
 
     with open(SHOPANALYTICS_KEY_FILE, "r", encoding="utf-8") as f:
         api_key = f.read().strip()

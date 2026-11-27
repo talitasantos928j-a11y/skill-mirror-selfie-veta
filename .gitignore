@@ -1,27 +1,23 @@
-# Segredos e configurações locais do usuário
-config/*
-!config/.gitkeep
+# Credenciais e configurações pessoais
+config/shopanalytics_key.txt
+config/vitrine_username.txt
 
-# Estado local e histórico de produtos usados
-data/state/*
-!data/state/.gitkeep
+# Estado local / histórico de produtos usados
+data/state/*.json
 
-# Fotos da influenciadora (cada usuário adiciona as suas)
+# Assets pessoais da influenciadora e catálogo gerado
 assets/influencer/*
 !assets/influencer/.gitkeep
-
-# Catálogo baixado/extraído localmente
 assets/products/*
 !assets/products/.gitkeep
 
-# Saídas geradas (imagens, vídeos, relatórios)
+# Produções e vídeos gerados
 output/*
 !output/.gitkeep
 
-# Arquivos temporários e cache Python
+# Python / SO
 __pycache__/
 *.pyc
-*.pyo
+.venv/
 .DS_Store
 Thumbs.db
-.claude/settings.local.json
