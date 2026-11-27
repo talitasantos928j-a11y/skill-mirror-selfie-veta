@@ -32,13 +32,13 @@ Base padrão (`{BASE_DIR}`): `~/Titok` (ou variável de ambiente `TITOK_BASE_DIR
 
 ## Passo 0: Auto-Instalação e Verificação do Ambiente (Em Português)
 
-Antes de qualquer coisa, executar `setup_environment.py` a partir da **pasta desta própria skill/repositório** (`<SKILL_DIR>/scripts/setup_environment.py`) ou de `{BASE_DIR}/scripts/setup_environment.py`:
+Antes de qualquer coisa, localizar `setup_environment.py` no workspace atual (ex.: `./scripts/setup_environment.py` ou `./skill-mirror-selfie-veta/scripts/setup_environment.py`) e executar **exatamente o caminho encontrado**:
 
 ```bash
-python "<SKILL_DIR>/scripts/setup_environment.py"
+python "<CAMINHO_REAL>/scripts/setup_environment.py"
 ```
 
-O script cria automaticamente a estrutura em `{BASE_DIR}` (`~/Titok` ou `TITOK_BASE_DIR`), copia os 4 scripts e os prompts padrão, inicializa `data/state/used_products.json`, garante `requests` instalado e retorna JSON com `base_dir`, `pronto`, `primeira_instalacao` e `pendencias`.
+O script retorna um JSON com o caminho absoluto exato em **`base_dir`**. **REGRA CRÍTICA:** usar **exatamente o valor de `base_dir`** retornado por esse JSON como `{BASE_DIR}` em TODOS os passos seguintes (nunca inventar ou adivinhar caminhos).
 
 ### Fluxo Obrigatório na 1ª Instalação (NÃO iniciar o Passo 1!)
 Se `pronto == false` ou `primeira_instalacao == true`, realizar **APENAS a instalação e configuração**, **SEM executar o Passo 1**, seguindo exatamente esta ordem em **Português do Brasil**:
@@ -57,7 +57,8 @@ Se `pronto == false` ou `primeira_instalacao == true`, realizar **APENAS a insta
    - **NÃO iniciar o Passo 1 automaticamente** durante a instalação!
    - Confirmar em português que a instalação foi concluída com sucesso e avisar: *"Tudo instalado e configurado! Quando quiser gerar seu primeiro vídeo, basta executar a skill `workflow-titok-video` novamente."*
 
-Somente quando o ambiente já estiver previamente instalado e `setup_environment.py` retornar `pronto == true` (com `primeira_instalacao == false`), seguir direto para o **Passo 1** usando o `base_dir` retornado.
+### Quando já estiver instalado (`pronto == true` e `primeira_instalacao == false`)
+Executar **todos os Passos 1 → 2 → 3 → 4 → 5 → 6 em sequência completa** sem parar no meio (não parar após baixar `original.webp` ou ler prompts — concluir até a auditoria final dos 3 vídeos no Passo 6).
 
 ---
 
