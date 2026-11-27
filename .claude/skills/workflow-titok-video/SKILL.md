@@ -41,14 +41,16 @@ O script cria automaticamente a estrutura em `{BASE_DIR}` (`~/Titok` ou `TITOK_B
 ### Fluxo Obrigatório na 1ª Instalação (NÃO iniciar o Passo 1!)
 Se `pronto == false` ou `primeira_instalacao == true`, realizar **APENAS a instalação e configuração**, **SEM executar o Passo 1**, seguindo exatamente esta ordem em **Português do Brasil**:
 
+> **REGRA DE INTERAÇÃO:** **NUNCA use a ferramenta `AskUserQuestion`** (ela exige opções fechadas de múltipla escolha e falha para texto livre). Faça cada pergunta diretamente em **texto normal na resposta do chat** e encerre o turno aguardando o usuário responder.
+
 1. **1º — Solicitar o `username` da vitrine** (se pendente):
-   - Perguntar ao usuário em português qual é o **username da vitrine** dele no ShopAnalytics.
-   - Aguardar a resposta e salvar o valor em `{BASE_DIR}/config/vitrine_username.txt`.
+   - Perguntar ao usuário em texto normal no chat (em português) qual é o **username da vitrine** dele no ShopAnalytics e encerrar o turno aguardando a resposta.
+   - Assim que ele responder, salvar o valor em `{BASE_DIR}/config/vitrine_username.txt`.
 2. **2º — Depois solicitar a API Key do ShopAnalytics** (se pendente):
-   - Somente **após** receber e salvar o username da vitrine, perguntar ao usuário em português pela **API Key do ShopAnalytics**.
-   - Aguardar a resposta e salvar a chave em `{BASE_DIR}/config/shopanalytics_key.txt`.
+   - Somente **após** receber e salvar o username da vitrine, perguntar em texto normal no chat (em português) pela **API Key do ShopAnalytics** e encerrar o turno aguardando a resposta.
+   - Assim que ele responder, salvar a chave em `{BASE_DIR}/config/shopanalytics_key.txt`.
 3. **3º — Fotos da influenciadora** (se pendente):
-   - Informar em português o caminho `{BASE_DIR}/assets/influencer/` e orientar o usuário a adicionar ao menos 1 foto da influenciadora nessa pasta.
+   - Informar em texto normal no chat (em português) o caminho `{BASE_DIR}/assets/influencer/` e orientar o usuário a adicionar ao menos 1 foto da influenciadora nessa pasta.
 4. **Encerrar apenas com a instalação concluída**:
    - **NÃO iniciar o Passo 1 automaticamente** durante a instalação!
    - Confirmar em português que a instalação foi concluída com sucesso e avisar: *"Tudo instalado e configurado! Quando quiser gerar seu primeiro vídeo, basta executar `/workflow-titok-video` novamente."*
