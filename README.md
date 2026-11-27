@@ -1,11 +1,13 @@
-# Workflow Titok Video — Veta IA (Claude Skill)
+# Workflow Titok Video — Veta IA (Agent Skill Universal)
 
-Skill plug-and-play preparada para **execução em escala** no **Claude Desktop** e **Claude Code**, automatizando a criação de vídeos verticais (`9:16`) de moda para TikTok/Reels usando **ShopAnalytics + MCP Veta IA**.
+Skill universal no padrão aberto **Agent Skills (`SKILL.md`)**, compatível com **Claude Desktop, Claude Code, Antigravity, Cursor, Codex CLI, Gemini CLI, Windsurf, OpenCode** e qualquer outro agente com suporte a Skills + MCP.
+
+Automatiza em escala a criação de vídeos verticais (`9:16`) de moda para TikTok/Reels usando **ShopAnalytics + MCP Veta IA**.
 
 ## O que a skill faz
 
-- **Passo 0 — Auto-instalação**: cria automaticamente toda a estrutura em `~/Titok` (ou `TITOK_BASE_DIR`), copia scripts/prompts padrão, inicializa o histórico e verifica dependências.
-- **Passo 1 — Busca inteligente sem repetição**: consulta Top Sellers (JSON bruto, sem `WebFetch`), bloqueia peças longas/volumosas automaticamente + validação visual e garante que nenhum produto se repita (`data/state/used_products.json`).
+- **Passo 0 — Auto-instalação em Português**: cria automaticamente a estrutura em `~/Titok` (ou `TITOK_BASE_DIR`), copia scripts/prompts padrão, solicita 1º o username da vitrine e depois a API Key do ShopAnalytics (sem iniciar o Passo 1 na 1ª execução).
+- **Passo 1 — Busca inteligente sem repetição**: consulta Top Sellers (JSON bruto), bloqueia peças longas/volumosas automaticamente + validação visual e garante que nenhum produto se repita (`data/state/used_products.json`).
 - **Passo 2 — Vitrine**: adiciona o produto escolhido automaticamente à vitrine via API ShopAnalytics.
 - **Passo 3 — Extração estilo catálogo**: isola a peça superior (`nano_banana_2`) e salva permanentemente em `assets/products/{PRODUCT_ID}/catalogo_extraido.png`.
 - **Passo 4 — Análise visual + Imagem combinada (`9:16`)**: analisa visualmente a peça extraída e a foto da influenciadora, decide automaticamente `[MANTER]` ou `[SUBSTITUIR]` a peça inferior e gera `output/{PRODUCT_ID}/imagens/combinada.jpg`.
@@ -18,7 +20,7 @@ Skill plug-and-play preparada para **execução em escala** no **Claude Desktop*
 
 1. **Python 3.10+** instalado.
 2. **Node.js / npx** instalado (para o bridge do MCP `veta-ia`).
-3. **MCP `veta-ia`** configurado no Claude Desktop (**Configurações → Desenvolvedor → Editar Config**):
+3. **MCP `veta-ia`** configurado no seu cliente/IDE (Claude Desktop, Antigravity, Cursor, Windsurf, Codex, Gemini CLI, etc.):
 
 ```json
 {
@@ -39,37 +41,39 @@ Skill plug-and-play preparada para **execução em escala** no **Claude Desktop*
 
 ---
 
-## Como instalar via GitHub
+## Como instalar em qualquer serviço
 
-### Opção 1: `git clone` (Claude Code / Claude Desktop — aba Code/Cowork)
+### 1. Instalação Universal (Claude Code, Cursor, Antigravity, Codex, Gemini CLI, Windsurf, OpenCode)
 
+Usando o instalador oficial do padrão Agent Skills:
 ```bash
-git clone https://github.com/talitasantos928j-a11y/skill-mirror-selfie-veta.git ~/Titok
+npx skills add talitasantos928j-a11y/skill-mirror-selfie-veta
 ```
 
-1. Abra a pasta `~/Titok` no Claude Code ou Claude Desktop.
-2. Configure seus 2 itens pessoais (ver seção abaixo).
-3. Execute `/workflow-titok-video`.
+### 2. Claude Code / Claude Desktop (Plugin direto do GitHub)
 
-### Opção 2: Plugin do Claude direto do GitHub
-
-No Claude Code:
 ```text
 /plugin marketplace add talitasantos928j-a11y/skill-mirror-selfie-veta
 /plugin install workflow-titok-video
 ```
-Na primeira execução de `/workflow-titok-video`, o **Passo 0** cria automaticamente `~/Titok` com todos os scripts e prompts.
+
+### 3. Clone direto (funciona em qualquer IDE ou agente local)
+
+```bash
+git clone https://github.com/talitasantos928j-a11y/skill-mirror-selfie-veta.git ~/Titok
+```
+- **Claude Code / Claude Desktop**: detecta automaticamente em `.claude/skills/workflow-titok-video/SKILL.md`.
+- **Antigravity / Cursor / Codex / Gemini CLI / Windsurf**: detecta automaticamente em `skills/workflow-titok-video/SKILL.md` (ou copie essa pasta para `.agent/skills/` ou `.agents/skills/`).
 
 ---
 
-## Configuração inicial (apenas na 1ª vez)
+## Primeira execução (Instalação interativa em Português)
 
-1. **Username da vitrine**: o instalador solicita primeiro e salva em `~/Titok/config/vitrine_username.txt`.
-2. **API Key do ShopAnalytics**: o instalador solicita em seguida e salva em `~/Titok/config/shopanalytics_key.txt`.
-3. **Fotos da influenciadora**: adicione ao menos 1 foto em `~/Titok/assets/influencer/` (pode organizar em subpastas como `Quarto 1/`, `Banheiro 1/`, etc.).
+Chame a skill no seu agente (ex.: `/workflow-titok-video` ou *"Execute a skill workflow-titok-video"*).
 
-Para testar se está tudo pronto:
-```bash
-python ~/Titok/scripts/setup_environment.py
-```
-Quando retornar `"ready": true`, basta rodar `/workflow-titok-video` no Claude!
+Na **1ª vez**, o agente fará **apenas a instalação**:
+1. Cria as pastas e copia scripts/prompts para `~/Titok`.
+2. Pergunta em português o **username da vitrine** e salva em `~/Titok/config/vitrine_username.txt`.
+3. Pergunta em português a **API Key do ShopAnalytics** e salva em `~/Titok/config/shopanalytics_key.txt`.
+4. Orienta a adicionar ao menos 1 foto da influenciadora em `~/Titok/assets/influencer/`.
+5. Encerra sem rodar o Passo 1 — a partir da próxima chamada, o fluxo completo de produção já executa automaticamente.

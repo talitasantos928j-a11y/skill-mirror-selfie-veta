@@ -1,0 +1,67 @@
+{
+  "scene": {
+    "duration_seconds": 8,
+    "style": "GRWM / TikTok fashion fitting video in 4K, high-fidelity",
+    "background": "captured on Sony FX3 cinema camera, 85mm lens, f/1.8 aperture, professional high-end cinematography style",
+    "camera": {
+      "movement": "static",
+      "zoom": "none",
+      "rotation": "none",
+      "translation": "none",
+      "perspective": "vertical handheld smartphone camera POV at eye level, high-end authentic mobile UGC video style, filming the model from the chest down to her thighs, face and shoulders fully visible and centered",
+      "depth_of_field": "moderate cinematic depth of field, model fully sharp and in perfect focus from head to thighs, background elements softly out of focus but recognizable",
+      "description": "A câmera permanece completamente estática durante toda a gravação. Não há zoom, rotação ou deslocamento. Apenas o avatar se movimenta dentro do enquadramento fixo."
+    }
+  },
+  "model": {
+    "initial_position": "distância natural da câmera",
+    "posture": "relaxada",
+    "expression": "suave e confiante",
+    "eye_contact": "direto para a câmera",
+    "facial_detail": "leve sorriso no canto dos lábios"
+  },
+  "audio": {
+    "narration": "o video não pode ter audio, deve ser totalmente mudo."
+  },
+  "timeline": [
+    {
+      "time": "0-3s",
+      "action": "Lean-In Suave & Pull-Back",
+      "details": "A modelo coloca a mão na cintura suavemente e faz uma rotação leve do corpo para valorizar a silhueta. "
+    },
+    {
+      "time": "3-6s",
+      "action": "Engaging CTA Gesture & Camera Shutdown",
+      "details": "A modelo da dois passos para frente e aponta suavemente para baixo com um gesto natural e sorriso confiante. A transição para o gesto deve ser rápida e contínua, sem pausas perceptíveis ou movimentos lentos."
+    }
+  ],
+  "movement_style": {
+    "flow": "contínuo e fluido",
+    "tempo": "rítmico e natural",
+    "realism": "alto",
+    "focus": "interação tátil com a roupa",
+    "mood": "confiante, elegante e envolvente",
+    "inspiration": "vídeos GRWM ou provador de moda do TikTok",
+    "motion_pace": "slightly faster than standard fashion fitting videos",
+    "responsiveness": "quick and fluid body reactions",
+    "pose_changes": "efficient and continuous without lingering excessively in any pose"
+  },
+  "speed_adjustment": {
+    "global_motion_speed": "increase by approximately 15-20% compared to normal fashion posing speed",
+    "movement_energy": "slightly more dynamic and responsive while remaining elegant and natural",
+    "transition_speed": "quicker transitions between poses, gestures, and body rotations with no hesitation",
+    "timing": "all actions should be completed at a moderately faster pace while preserving fluidity, realism, and premium fashion presentation",
+    "important": "avoid slow-motion behavior, avoid delayed reactions, avoid sluggish movements; maintain confident fashion-model pacing with smooth acceleration and deceleration"
+  },
+  "negative_prompt": [
+    "audio",
+    "speaking_actions",
+    "lip_parting",
+    "mouth_opening",
+    "visible_teeth",
+    "jaw_movement",
+    "talking_animations",
+    "verbalizing",
+    "whispering"
+  ]
+}

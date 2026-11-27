@@ -1,17 +1,19 @@
 ---
 name: workflow-titok-video
-description: Workflow plug-and-play em escala para criar vídeos de moda 9:16 no TikTok usando ShopAnalytics + Veta IA (auto-instalação, busca sem repetição/sem peças longas, adição à vitrine, catálogo de peças extraídas, análise visual + imagem combinada 9:16, 3 vídeos Veo 3.1 e auditoria final)
+description: Workflow universal plug-and-play em escala para criar vídeos de moda 9:16 no TikTok usando ShopAnalytics + MCP Veta IA (auto-instalação em português, busca sem repetição/sem peças longas, adição à vitrine, catálogo de peças extraídas, análise visual + imagem combinada 9:16, 3 vídeos Veo 3.1 e auditoria final)
 ---
 
 # Workflow Titok Video - Veta IA
 
 > **IDIOMA OBRIGATÓRIO:** Toda interação, instalação, perguntas ao usuário e mensagens de status devem ser feitas **exclusivamente em Português do Brasil (`pt-BR`)**.
 
-Pipeline preparado para **execução em escala** e **instalação automática em qualquer PC** (mesmo sem clonar repositório): cada produto nasce isolado em `{BASE_DIR}/assets/products/{PRODUCT_ID}/` (catálogo permanente) e `{BASE_DIR}/output/{PRODUCT_ID}/` (produção completa).
+Pipeline universal compatível com **qualquer agente com suporte a Skills + MCP** (Claude Desktop, Claude Code, Antigravity, Cursor, Codex, Gemini CLI, Windsurf, etc.), preparado para **execução em escala** e **auto-instalação em qualquer PC**: cada produto nasce isolado em `{BASE_DIR}/assets/products/{PRODUCT_ID}/` (catálogo permanente) e `{BASE_DIR}/output/{PRODUCT_ID}/` (produção completa).
+
+> **Ferramentas do MCP `veta-ia`:** conforme o cliente MCP utilizado, as ferramentas podem aparecer como `veta_generate_image`, `veta_generate_video` e `veta_check_job` (ou com prefixo de servidor, ex.: `mcp__veta-ia__veta_generate_image`). Use sempre as ferramentas correspondentes do servidor MCP `veta-ia` conectado.
 
 ## Estrutura de Pastas (Em Escala)
 
-Base padrão (`{BASE_DIR}`): `~/Titok` (ou variável de ambiente `TITOK_BASE_DIR` — ex.: `C:/Users/Desktop/Titok`). O caminho exato é retornado no campo `base_dir` pelo Passo 0.
+Base padrão (`{BASE_DIR}`): `~/Titok` (ou variável de ambiente `TITOK_BASE_DIR`). O caminho exato é retornado no campo `base_dir` pelo Passo 0.
 
 | Finalidade | Caminho (relativo a `{BASE_DIR}`) |
 |---|---|
@@ -30,7 +32,7 @@ Base padrão (`{BASE_DIR}`): `~/Titok` (ou variável de ambiente `TITOK_BASE_DIR
 
 ## Passo 0: Auto-Instalação e Verificação do Ambiente (Em Português)
 
-Antes de qualquer coisa, executar `setup_environment.py` a partir da **pasta desta própria skill** (`<SKILL_DIR>/scripts/setup_environment.py`) ou de `{BASE_DIR}/scripts/setup_environment.py`:
+Antes de qualquer coisa, executar `setup_environment.py` a partir da **pasta desta própria skill/repositório** (`<SKILL_DIR>/scripts/setup_environment.py`) ou de `{BASE_DIR}/scripts/setup_environment.py`:
 
 ```bash
 python "<SKILL_DIR>/scripts/setup_environment.py"
@@ -41,7 +43,7 @@ O script cria automaticamente a estrutura em `{BASE_DIR}` (`~/Titok` ou `TITOK_B
 ### Fluxo Obrigatório na 1ª Instalação (NÃO iniciar o Passo 1!)
 Se `pronto == false` ou `primeira_instalacao == true`, realizar **APENAS a instalação e configuração**, **SEM executar o Passo 1**, seguindo exatamente esta ordem em **Português do Brasil**:
 
-> **REGRA DE INTERAÇÃO:** **NUNCA use a ferramenta `AskUserQuestion`** (ela exige opções fechadas de múltipla escolha e falha para texto livre). Faça cada pergunta diretamente em **texto normal na resposta do chat** e encerre o turno aguardando o usuário responder.
+> **REGRA DE INTERAÇÃO:** **NUNCA use ferramentas de pergunta fechada/múltipla escolha** (ex.: `AskUserQuestion`, `ask_question`), pois username, API Key e fotos são respostas abertas. Faça cada pergunta diretamente em **texto normal na resposta do chat** e encerre o turno aguardando o usuário responder.
 
 1. **1º — Solicitar o `username` da vitrine** (se pendente):
    - Perguntar ao usuário em texto normal no chat (em português) qual é o **username da vitrine** dele no ShopAnalytics e encerrar o turno aguardando a resposta.
@@ -53,7 +55,7 @@ Se `pronto == false` ou `primeira_instalacao == true`, realizar **APENAS a insta
    - Informar em texto normal no chat (em português) o caminho `{BASE_DIR}/assets/influencer/` e orientar o usuário a adicionar ao menos 1 foto da influenciadora nessa pasta.
 4. **Encerrar apenas com a instalação concluída**:
    - **NÃO iniciar o Passo 1 automaticamente** durante a instalação!
-   - Confirmar em português que a instalação foi concluída com sucesso e avisar: *"Tudo instalado e configurado! Quando quiser gerar seu primeiro vídeo, basta executar `/workflow-titok-video` novamente."*
+   - Confirmar em português que a instalação foi concluída com sucesso e avisar: *"Tudo instalado e configurado! Quando quiser gerar seu primeiro vídeo, basta executar a skill `workflow-titok-video` novamente."*
 
 Somente quando o ambiente já estiver previamente instalado e `setup_environment.py` retornar `pronto == true` (com `primeira_instalacao == false`), seguir direto para o **Passo 1** usando o `base_dir` retornado.
 
@@ -61,7 +63,7 @@ Somente quando o ambiente já estiver previamente instalado e `setup_environment
 
 ## Passo 1: Buscar Top Seller sem Repetição (ShopAnalytics)
 
-> **REGRA OBRIGATÓRIA:** **NUNCA use `WebFetch`** para consultar a API ShopAnalytics (o `WebFetch` resume a resposta em texto simples e remove `id`, `img`, `url` e `growthPercent`). Execute sempre via terminal (Bash/Python) para ler o JSON bruto.
+> **REGRA OBRIGATÓRIA:** **NUNCA use ferramentas de resumo/leitura web** (ex.: `WebFetch`, `read_url_content`) para consultar a API ShopAnalytics, pois elas resumem a resposta em texto simples e removem `id`, `img`, `url` e `growthPercent`. Execute sempre via terminal (Python).
 
 1. Executar via terminal o script oficial do Passo 1:
    ```bash
@@ -82,7 +84,7 @@ Somente quando o ambiente já estiver previamente instalado e `setup_environment
 
 Logo após a escolha do produto no Passo 1, adicionar o `{PRODUCT_ID}` escolhido à vitrine do usuário:
 
-> **REGRA OBRIGATÓRIA:** **NUNCA use `WebFetch`**. Execute via terminal para disparar a ação real na API.
+> **REGRA OBRIGATÓRIA:** **NUNCA use ferramentas de resumo web**. Execute via terminal para disparar a ação real na API.
 
 1. Executar via terminal passando o `{PRODUCT_ID}` retornado no Passo 1:
    ```bash
@@ -97,7 +99,7 @@ Logo após a escolha do produto no Passo 1, adicionar o `{PRODUCT_ID}` escolhido
 Antes de vestir a influenciadora, extrair apenas a peça superior e salvá-la permanentemente no catálogo do projeto:
 
 1. Ler `{BASE_DIR}/prompt_extração/extrair.txt` **integralmente** (não resumir nem alterar).
-2. Chamar `mcp__veta-ia__veta_generate_image`:
+2. Chamar a ferramenta `veta_generate_image` do MCP `veta-ia`:
    ```json
    {
      "prompt": "<conteúdo integral de prompt_extração/extrair.txt>",
@@ -108,7 +110,7 @@ Antes de vestir a influenciadora, extrair apenas a peça superior e salvá-la pe
    }
    ```
    *(Nota: se o servidor MCP não suportar `3:4`, ele faz fallback automático; pode-se usar `1:1` ou `9:16` se preferir proporção fixa).*
-3. Guardar o `job_id` exato retornado e aguardar via `mcp__veta-ia__veta_check_job({"job_id": "<MEU_JOB_ID>", "poll_only": true})` **validando `item.job_id == MEU_JOB_ID` e `status == "success"`** (ver regra de isolamento abaixo — nunca usar `batch_items[0]` às cegas).
+3. Guardar o `job_id` exato retornado e aguardar via `veta_check_job({"job_id": "<MEU_JOB_ID>", "poll_only": true})` **validando `item.job_id == MEU_JOB_ID` e `status == "success"`** (ver regra de isolamento abaixo — nunca usar `batch_items[0]` às cegas).
 4. Baixar usando header `User-Agent: Mozilla/5.0` (evita `403 Forbidden`) e salvar em:
    - `{BASE_DIR}/assets/products/{PRODUCT_ID}/catalogo_extraido.png` (catálogo permanente reutilizável)
    - `{BASE_DIR}/output/{PRODUCT_ID}/imagens/catalogo_extraido.png` (cópia da produção)
@@ -132,7 +134,7 @@ Antes de vestir a influenciadora, extrair apenas a peça superior e salvá-la pe
 1. Montar o prompt usando a descrição fiel observada visualmente, aplicando:
    - **Cenário da influenciadora (imagem 1)**: manter exatamente a mesma pose, rosto, cabelo, expressão facial, iluminação, fundo, ângulo de câmera e estilo fotorealista. Aplicar `[MANTER]` ou `[SUBSTITUIR]` na peça inferior conforme a análise visual.
    - **Fidelidade absoluta à peça extraída (imagem 2)**: manter cor exata (sem alterar matiz/saturação), textura, caimento, gola, mangas, estampa e acabamentos idênticos à referência; não inventar nem alterar detalhes.
-2. Chamar `mcp__veta-ia__veta_generate_image` passando **`catalogo_extraido.png`** em `image_2_url`:
+2. Chamar `veta_generate_image` passando **`catalogo_extraido.png`** em `image_2_url`:
    ```json
    {
      "prompt": "<prompt dinâmico montado acima>",
@@ -143,7 +145,7 @@ Antes de vestir a influenciadora, extrair apenas a peça superior e salvá-la pe
      "resolution": "2K"
    }
    ```
-3. Guardar o `job_id` exato retornado e aguardar `mcp__veta-ia__veta_check_job({"job_id": "<MEU_JOB_ID>", "poll_only": true})` **validando `item.job_id == MEU_JOB_ID` e `status == "success"`**.
+3. Guardar o `job_id` exato retornado e aguardar `veta_check_job({"job_id": "<MEU_JOB_ID>", "poll_only": true})` **validando `item.job_id == MEU_JOB_ID` e `status == "success"`**.
 4. Baixar (com `User-Agent: Mozilla/5.0`) para `{BASE_DIR}/output/{PRODUCT_ID}/imagens/combinada.jpg` e salvar rastreabilidade em `{BASE_DIR}/output/{PRODUCT_ID}/imagens/combined_image_config.json`.
 
 ---
@@ -157,7 +159,7 @@ Copiar os 3 prompts usados para `{BASE_DIR}/output/{PRODUCT_ID}/prompts_usados/`
 - `{BASE_DIR}/workspace/prompts/Corpo/corpo.txt` → `{BASE_DIR}/output/{PRODUCT_ID}/videos_brutos/corpo.mp4`
 - `{BASE_DIR}/workspace/prompts/CTA/cta.txt` → `{BASE_DIR}/output/{PRODUCT_ID}/videos_brutos/cta.mp4`
 
-Chamar `mcp__veta-ia__veta_generate_video`:
+Chamar `veta_generate_video`:
 ```json
 {
   "prompt": "<conteúdo integral do arquivo .txt>",
@@ -169,7 +171,7 @@ Chamar `mcp__veta-ia__veta_generate_video`:
   "start_image_url": "{BASE_DIR}/output/{PRODUCT_ID}/imagens/combinada.jpg"
 }
 ```
-Para cada vídeo, guardar o `job_id` exato retornado, aguardar via `mcp__veta-ia__veta_check_job({"job_id": "<MEU_JOB_ID>", "poll_only": true})` **validando `item.job_id == MEU_JOB_ID` e `status == "success"`**, e só então baixar o `.mp4` correspondente (com `User-Agent: Mozilla/5.0`).
+Para cada vídeo, guardar o `job_id` exato retornado, aguardar via `veta_check_job({"job_id": "<MEU_JOB_ID>", "poll_only": true})` **validando `item.job_id == MEU_JOB_ID` e `status == "success"`**, e só então baixar o `.mp4` correspondente (com `User-Agent: Mozilla/5.0`).
 
 ---
 

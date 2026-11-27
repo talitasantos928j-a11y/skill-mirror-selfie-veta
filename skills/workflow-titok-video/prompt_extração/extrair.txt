@@ -1,0 +1,17 @@
+"EXTRACT THE TOP GARMENT WHILE MAINTAINING THE POSE"
+Analyze the reference image and isolate only the TOP GARMENT worn by the model. Extract the complete garment with pixel precision, preserving all visible details of the garment: fabric texture, seams, folds, shadows, wrinkles, prints, colors, accessories, and natural shape.
+
+Remove the model's body completely, keeping ONLY the garment. Naturally reconstruct any hidden parts where there is body coverage, so that the garment is complete and can be worn as a single piece.
+
+Requirements:
+- Maintain the exact original design and proportions
+- Preserve the realistic physics and drape of the fabric
+- Clean edges, with no trace of the body
+- No skin, hands, hair, tattoos, face, background, objects, or accessories
+- Transparent background
+- Studio-quality isolated model
+- Maintain the original lighting and material appearance
+- Do not redraw, modify, stylize, or invent new details of the garment
+- Keep the garment identical to the original image
+
+Output: a complete, isolated PNG garment with a transparent background.

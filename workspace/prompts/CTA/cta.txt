@@ -27,7 +27,7 @@
     {
       "time": "0-3s",
       "action": "Lean-In Suave & Pull-Back",
-      "details": "A modelo coloca a mão na cintura suavemente."
+      "details": "A modelo coloca a mão na cintura suavemente e faz uma rotação leve do corpo para valorizar a silhueta. "
     },
     {
       "time": "3-6s",
