@@ -16,10 +16,19 @@ import json
 import shutil
 import subprocess
 
-BASE_DIR = os.path.abspath(
-    os.environ.get("TITOK_BASE_DIR", os.path.join(os.path.expanduser("~"), "Titok"))
-)
 SKILL_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+
+def resolve_base_dir():
+    if os.environ.get("TITOK_BASE_DIR"):
+        return os.path.abspath(os.environ["TITOK_BASE_DIR"])
+    norm = SKILL_ROOT.replace("\\", "/").lower()
+    # Se o script está rodando de dentro de uma pasta global de skill (.claude/skills, .agents/skills, etc.),
+    # usa ~/Titok como pasta de trabalho; caso contrário (repo clonado em qualquer pasta), usa a própria pasta!
+    if any(marker in norm for marker in ("/.claude/skills/", "/.agents/skills/", "/.agent/skills/", "/skills/workflow-titok-video")):
+        return os.path.abspath(os.path.join(os.path.expanduser("~"), "Titok"))
+    return SKILL_ROOT
+
+BASE_DIR = resolve_base_dir()
 
 REQUIRED_DIRS = [
     "config",

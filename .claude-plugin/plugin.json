@@ -2,6 +2,7 @@
   "name": "workflow-titok-video",
   "version": "1.0.0",
   "description": "Workflow universal plug-and-play em escala para criar vídeos de moda 9:16 no TikTok usando ShopAnalytics + MCP Veta IA.",
+  "icon": "assets/veta-ia-logo.png",
   "skills": [
     ".claude/skills",
     "skills"

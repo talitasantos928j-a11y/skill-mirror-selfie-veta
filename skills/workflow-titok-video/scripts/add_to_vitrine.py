@@ -12,7 +12,10 @@ import requests
 from datetime import datetime
 
 BASE_DIR = os.path.abspath(
-    os.environ.get("TITOK_BASE_DIR", os.path.join(os.path.expanduser("~"), "Titok"))
+    os.environ.get(
+        "TITOK_BASE_DIR",
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    )
 )
 SHOPANALYTICS_KEY_FILE = os.path.join(BASE_DIR, "config", "shopanalytics_key.txt")
 VITRINE_USER_FILE = os.path.join(BASE_DIR, "config", "vitrine_username.txt")

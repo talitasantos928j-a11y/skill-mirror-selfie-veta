@@ -1,6 +1,12 @@
+<p align="center">
+  <img src="assets/veta-ia-logo.png" alt="Veta IA" width="220" />
+</p>
+
 # Workflow Titok Video — Veta IA (Agent Skill Universal)
 
 Skill universal no padrão aberto **Agent Skills (`SKILL.md`)**, compatível com **Claude Desktop, Claude Code, Antigravity, Cursor, Codex CLI, Gemini CLI, Windsurf, OpenCode** e qualquer outro agente com suporte a Skills + MCP.
+
+Funciona em **qualquer pasta** onde o repositório for clonado (não precisa se chamar `Titok`) — ou em `~/Titok` automaticamente quando instalado como plugin/skill global.
 
 Automatiza em escala a criação de vídeos verticais (`9:16`) de moda para TikTok/Reels usando **ShopAnalytics + MCP Veta IA**.
 
