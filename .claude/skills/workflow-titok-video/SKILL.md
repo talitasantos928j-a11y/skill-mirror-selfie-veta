@@ -41,13 +41,20 @@ Antes de iniciar o Passo 1, garantir que o projeto esteja instalado e configurad
    python "{BASE_DIR}/scripts/setup_environment.py"
    ```
    O script cria automaticamente todas as pastas ausentes, inicializa `data/state/used_products.json`, garante `prompt_extração/extrair.txt` e instala `requests` se necessário.
-3. **Configuração manual na primeira instalação**:
-   - **REGRA CRÍTICA:** **NUNCA use a ferramenta `AskUserQuestion`** para pedir API Key ou username (ela só aceita múltipla escolha e gera `Invalid tool parameters`).
-   - Se `needs_api_key == true` ou `needs_username == true` (ou `assets/influencer/` estiver vazio): **escreva uma mensagem curta em texto normal no chat e PARE o turno** pedindo ao usuário para enviar sua **API Key do ShopAnalytics** e seu **username da vitrine** (e adicionar as fotos em `assets/influencer/`, se faltar).
-   - Assim que o usuário responder na próxima mensagem, salve automaticamente executando:
-     ```bash
-     python "{BASE_DIR}/scripts/setup_environment.py" --api-key "<CHAVE>" --username "<USERNAME>"
-     ```
+3. **Configuração manual na primeira instalação (SEMPRE em português do Brasil)**:
+   - **REGRAS CRÍTICAS:**
+     - **Comunique-se sempre em português do Brasil (pt-BR)** em todas as perguntas e avisos da instalação.
+     - **NUNCA use a ferramenta `AskUserQuestion`** para pedir username ou API Key (ela só aceita múltipla escolha e gera `Invalid tool parameters`). Envie sempre uma mensagem em texto normal e pare o turno aguardando a resposta.
+   - **Ordem obrigatória das perguntas (uma de cada vez):**
+     1. **Primeiro (`needs_username == true`)**: perguntar em português do Brasil: *"Qual é o seu username da vitrine no ShopAnalytics?"* e aguardar a resposta. Ao receber, salvar com:
+        ```bash
+        python "{BASE_DIR}/scripts/setup_environment.py" --username "<USERNAME>"
+        ```
+     2. **Depois (`needs_api_key == true`)**: perguntar em português do Brasil: *"Agora, informe a sua API Key do ShopAnalytics:"* e aguardar a resposta. Ao receber, salvar com:
+        ```bash
+        python "{BASE_DIR}/scripts/setup_environment.py" --api-key "<CHAVE>"
+        ```
+     3. Se `assets/influencer/` ainda estiver vazio, avisar em português do Brasil para o usuário adicionar as fotos da influenciadora em `{BASE_DIR}/assets/influencer/`.
 4. Quando `ready: true`, seguir direto para o Passo 1.
 
 ---

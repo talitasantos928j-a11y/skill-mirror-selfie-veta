@@ -96,10 +96,10 @@ def main():
     user_file = os.path.join(BASE_DIR, "config", "vitrine_username.txt")
 
     if interactive:
-        if not api_key_arg and (not os.path.exists(key_file) or not open(key_file, encoding="utf-8").read().strip()):
-            api_key_arg = input("Cole sua API Key do ShopAnalytics: ").strip()
         if not username_arg and (not os.path.exists(user_file) or not open(user_file, encoding="utf-8").read().strip()):
-            username_arg = input("Informe seu username da vitrine no ShopAnalytics: ").strip()
+            username_arg = input("1) Informe seu username da vitrine no ShopAnalytics: ").strip()
+        if not api_key_arg and (not os.path.exists(key_file) or not open(key_file, encoding="utf-8").read().strip()):
+            api_key_arg = input("2) Agora cole sua API Key do ShopAnalytics: ").strip()
 
     if api_key_arg:
         with open(key_file, "w", encoding="utf-8") as f:
