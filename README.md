@@ -63,23 +63,24 @@ npx skills add talitasantos928j-a11y/skill-mirror-selfie-veta
 /plugin install workflow-titok-video
 ```
 
-### 3. Clone direto (funciona em qualquer IDE ou agente local)
+### 3. Clone direto (em qualquer pasta)
 
 ```bash
-git clone https://github.com/talitasantos928j-a11y/skill-mirror-selfie-veta.git ~/Titok
+git clone https://github.com/talitasantos928j-a11y/skill-mirror-selfie-veta.git
 ```
+Funciona em **qualquer pasta** onde você clonar ou abrir no editor (não precisa se chamar `Titok`).
 - **Claude Code / Claude Desktop**: detecta automaticamente em `.claude/skills/workflow-titok-video/SKILL.md`.
-- **Antigravity / Cursor / Codex / Gemini CLI / Windsurf**: detecta automaticamente em `skills/workflow-titok-video/SKILL.md` (ou copie essa pasta para `.agent/skills/` ou `.agents/skills/`).
+- **Antigravity / Cursor / Codex / Gemini CLI / Windsurf**: detecta automaticamente em `skills/workflow-titok-video/SKILL.md`.
 
 ---
 
 ## Primeira execução (Instalação interativa em Português)
 
-Chame a skill no seu agente (ex.: `/workflow-titok-video` ou *"Execute a skill workflow-titok-video"*).
+Abra a pasta desejada no seu agente/IDE e chame a skill (ex.: `/workflow-titok-video` ou *"Execute a skill workflow-titok-video"*).
 
-Na **1ª vez**, o agente fará **apenas a instalação**:
-1. Cria as pastas e copia scripts/prompts para `~/Titok`.
-2. Pergunta em português o **username da vitrine** e salva em `~/Titok/config/vitrine_username.txt`.
-3. Pergunta em português a **API Key do ShopAnalytics** e salva em `~/Titok/config/shopanalytics_key.txt`.
-4. Orienta a adicionar ao menos 1 foto da influenciadora em `~/Titok/assets/influencer/`.
+Na **1ª vez**, o agente fará **apenas a instalação** dentro da própria pasta aberta:
+1. Cria as pastas e copia scripts/prompts para a pasta atual do projeto.
+2. Pergunta em português o **username da vitrine** e salva em `config/vitrine_username.txt`.
+3. Pergunta em português a **API Key do ShopAnalytics** e salva em `config/shopanalytics_key.txt`.
+4. Orienta a adicionar ao menos 1 foto da influenciadora em `assets/influencer/`.
 5. Encerra sem rodar o Passo 1 — a partir da próxima chamada, o fluxo completo de produção já executa automaticamente.

@@ -11,9 +11,9 @@ Pipeline universal compatível com **qualquer agente com suporte a Skills + MCP*
 
 > **Ferramentas do MCP `veta-ia`:** conforme o cliente MCP utilizado, as ferramentas podem aparecer como `veta_generate_image`, `veta_generate_video` e `veta_check_job` (ou com prefixo de servidor, ex.: `mcp__veta-ia__veta_generate_image`). Use sempre as ferramentas correspondentes do servidor MCP `veta-ia` conectado.
 
-## Estrutura de Pastas (Em Escala)
+## Estrutura de Pastas (Em Escala — Qualquer Diretório)
 
-Base padrão (`{BASE_DIR}`): `~/Titok` (ou variável de ambiente `TITOK_BASE_DIR`). O caminho exato é retornado no campo `base_dir` pelo Passo 0.
+`{BASE_DIR}` é **qualquer pasta** onde o repositório foi clonado ou a pasta atualmente aberta no editor/terminal (ou `TITOK_BASE_DIR`, se definida). O caminho absoluto exato é retornado no campo `base_dir` pelo Passo 0.
 
 | Finalidade | Caminho (relativo a `{BASE_DIR}`) |
 |---|---|
@@ -32,13 +32,13 @@ Base padrão (`{BASE_DIR}`): `~/Titok` (ou variável de ambiente `TITOK_BASE_DIR
 
 ## Passo 0: Auto-Instalação e Verificação do Ambiente (Em Português)
 
-Antes de qualquer coisa, executar o comando abaixo no terminal — ele localiza automaticamente `setup_environment.py` (esteja na raiz `./scripts/` ou dentro de uma subpasta clonada como `./skill-mirror-selfie-veta/scripts/`) e o executa sem erro de caminho:
+Antes de qualquer coisa, executar o comando abaixo no terminal — ele localiza automaticamente `setup_environment.py` (na pasta atual, em subpasta clonada ou nas pastas globais de skills `~/.claude/skills/`, `~/.agents/skills/`, `~/.agent/skills/`, `~/.cursor/skills/`) e instala/verifica tudo **dentro da pasta atual do usuário**:
 
 ```bash
-python -c "import os, subprocess, sys; found = next((os.path.join(r, 'setup_environment.py') for r, _, fs in os.walk('.') if 'setup_environment.py' in fs), None); sys.exit('setup_environment.py nao encontrado') if not found else sys.exit(subprocess.call([sys.executable, found]))"
+python -c "import os, subprocess, sys; home=os.path.expanduser('~'); roots=['.', os.path.join(home,'.claude','skills','workflow-titok-video'), os.path.join(home,'.agents','skills','workflow-titok-video'), os.path.join(home,'.agent','skills','workflow-titok-video'), os.path.join(home,'.cursor','skills','workflow-titok-video')]; found=next((os.path.join(r,'setup_environment.py') for root in roots if os.path.isdir(root) for r,_,fs in os.walk(root) if 'setup_environment.py' in fs), None); sys.exit('setup_environment.py nao encontrado') if not found else sys.exit(subprocess.call([sys.executable, found]))"
 ```
 
-O script retorna um JSON com o caminho absoluto exato em **`base_dir`**. **REGRA CRÍTICA:** usar **exatamente o valor de `base_dir`** retornado por esse JSON como `{BASE_DIR}` em TODOS os passos seguintes (nunca inventar ou adivinhar caminhos).
+O script retorna um JSON com o caminho absoluto exato em **`base_dir`**. **REGRA CRÍTICA:** usar **exatamente o valor de `base_dir`** retornado por esse JSON como `{BASE_DIR}` em TODOS os passos seguintes (nunca inventar, fixar `Titok` ou adivinhar caminhos).
 
 ### Fluxo Obrigatório na 1ª Instalação (NÃO iniciar o Passo 1!)
 Se `pronto == false` ou `primeira_instalacao == true`, realizar **APENAS a instalação e configuração**, **SEM executar o Passo 1**, seguindo exatamente esta ordem em **Português do Brasil**:
