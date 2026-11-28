@@ -63,14 +63,21 @@ npx skills add talitasantos928j-a11y/skill-mirror-selfie-veta
 /plugin install workflow-titok-video
 ```
 
-### 3. Clone direto (em qualquer pasta)
+### 3. Clone direto dentro da pasta aberta (sem criar subpasta `skill-mirror-selfie-veta`)
 
+Se a pasta estiver 100% vazia:
 ```bash
-git clone https://github.com/talitasantos928j-a11y/skill-mirror-selfie-veta.git
+git clone https://github.com/talitasantos928j-a11y/skill-mirror-selfie-veta.git .
 ```
-Funciona em **qualquer pasta** onde você clonar ou abrir no editor (não precisa se chamar `Titok`).
+Se a IDE já tiver criado alguma pasta oculta (ex.: `.spec-ide`, `.vscode`):
+```bash
+git init -b main && git remote add origin https://github.com/talitasantos928j-a11y/skill-mirror-selfie-veta.git && git fetch origin main && git checkout -f origin/main -B main
+```
+*(No PowerShell do Windows, troque `&&` por `;`.)*
+
+Funciona em **qualquer pasta** aberta no editor (não precisa se chamar `Titok`). Mesmo se você rodar apenas `git clone <url>` (criando a subpasta), ao executar `setup_environment.py` ele traz automaticamente `SKILL.md`, `scripts/`, `prompt_extração/` e `workspace/` para a raiz da pasta aberta!
 - **Claude Code / Claude Desktop**: detecta automaticamente em `.claude/skills/workflow-titok-video/SKILL.md`.
-- **Antigravity / Cursor / Codex / Gemini CLI / Windsurf**: detecta automaticamente em `skills/workflow-titok-video/SKILL.md`.
+- **Veta Code / Antigravity / Cursor / Codex / Gemini CLI / Windsurf**: detecta automaticamente em `skills/workflow-titok-video/SKILL.md`.
 
 ---
 

@@ -21,17 +21,25 @@ SKILL_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file
 def resolve_base_dir():
     if os.environ.get("TITOK_BASE_DIR"):
         return os.path.abspath(os.environ["TITOK_BASE_DIR"])
+    cwd = os.path.abspath(os.getcwd())
+    home = os.path.abspath(os.path.expanduser("~"))
+    cwd_norm = cwd.replace("\\", "/").lower().rstrip("/")
+    home_norm = home.replace("\\", "/").lower().rstrip("/")
+    valid_cwd = bool(
+        cwd_norm and cwd_norm != home_norm and not cwd_norm.endswith(":/windows/system32") and len(cwd_norm) > 3
+    )
+
+    # Caso 1: usuario rodou `git clone <url>` dentro da pasta aberta, criando a subpasta `skill-mirror-selfie-veta/`
+    if valid_cwd and os.path.abspath(os.path.dirname(SKILL_ROOT)) == cwd:
+        return cwd
+
+    # Caso 2: rodando de dentro de uma pasta global de skill (.claude/skills, .agents/skills, etc.)
     norm = SKILL_ROOT.replace("\\", "/").lower()
-    # Se o script está rodando de dentro de uma pasta global de skill (.claude/skills, .agents/skills, etc.),
-    # usa a pasta atualmente aberta no editor/terminal (cwd, ex: "Nova pasta"), evitando apenas home/raiz/system32.
     if any(marker in norm for marker in ("/.claude/skills/", "/.agents/skills/", "/.agent/skills/", "/skills/workflow-titok-video")):
-        cwd = os.path.abspath(os.getcwd())
-        home = os.path.abspath(os.path.expanduser("~"))
-        cwd_norm = cwd.replace("\\", "/").lower().rstrip("/")
-        home_norm = home.replace("\\", "/").lower().rstrip("/")
-        if cwd_norm and cwd_norm != home_norm and not cwd_norm.endswith(":/windows/system32") and len(cwd_norm) > 3:
+        if valid_cwd:
             return cwd
         return os.path.abspath(os.path.join(home, "Titok"))
+
     return SKILL_ROOT
 
 BASE_DIR = resolve_base_dir()
@@ -108,6 +116,23 @@ def main():
         dst = os.path.join(BASE_DIR, rel)
         if copy_if_needed(src, dst, overwrite=False):
             copied_files.append(dst)
+
+    # Se BASE_DIR != SKILL_ROOT (ex.: clonado em subpasta ou rodando de skill global),
+    # copiar também SKILL.md para .claude/skills/ e skills/ na raiz de BASE_DIR para aparecer em /skills!
+    if os.path.abspath(BASE_DIR) != os.path.abspath(SKILL_ROOT):
+        skill_md_candidates = [
+            os.path.join(SKILL_ROOT, ".claude", "skills", "workflow-titok-video", "SKILL.md"),
+            os.path.join(SKILL_ROOT, "skills", "workflow-titok-video", "SKILL.md"),
+            os.path.join(SKILL_ROOT, "SKILL.md"),
+        ]
+        skill_md_src = next((p for p in skill_md_candidates if os.path.exists(p)), None)
+        if skill_md_src:
+            for dst_skill in (
+                os.path.join(BASE_DIR, ".claude", "skills", "workflow-titok-video", "SKILL.md"),
+                os.path.join(BASE_DIR, "skills", "workflow-titok-video", "SKILL.md"),
+            ):
+                if copy_if_needed(skill_md_src, dst_skill, overwrite=True):
+                    copied_files.append(dst_skill)
 
     used_file = os.path.join(BASE_DIR, "data", "state", "used_products.json")
     if not os.path.exists(used_file):
