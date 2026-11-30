@@ -49,21 +49,27 @@ Automatiza em escala a criação de vídeos verticais (`9:16`) de moda para TikT
 
 ## Como instalar em qualquer serviço
 
-### 1. Instalação Universal (Claude Code, Cursor, Antigravity, Codex, Gemini CLI, Windsurf, OpenCode)
+### 1. OpenBot (Orquestração Multi-Agente — 1 agente por etapa)
 
-Usando o instalador oficial do padrão Agent Skills:
+Basta enviar o arquivo `SKILL.md` (ou a URL do repositório `https://github.com/talitasantos928j-a11y/skill-mirror-selfie-veta`) para o **OpenBot** e pedir:
+> *"Execute a skill workflow-titok-video criando um agente para cada etapa."*
+
+O **Agente 0 (`agente-instalador`)** baixa automaticamente os scripts/prompts do GitHub na pasta atual se ainda não estiverem lá, faz a configuração interativa em Português (1º username da vitrine, 2º API Key) e, na execução seguinte, o Orquestrador dispara a cadeia completa de 6 agentes especializados com handoff JSON entre eles.
+
+### 2. Instalação Universal (`npx skills add` — Claude, Cursor, Antigravity, Codex, Gemini CLI, Windsurf, OpenCode)
+
 ```bash
 npx skills add talitasantos928j-a11y/skill-mirror-selfie-veta
 ```
 
-### 2. Claude Code / Claude Desktop (Plugin direto do GitHub)
+### 3. Claude Code / Claude Desktop (Plugin direto do GitHub)
 
 ```text
 /plugin marketplace add talitasantos928j-a11y/skill-mirror-selfie-veta
 /plugin install workflow-titok-video
 ```
 
-### 3. Clone direto dentro da pasta aberta (sem criar subpasta `skill-mirror-selfie-veta`)
+### 4. Clone direto dentro da pasta aberta (sem criar subpasta `skill-mirror-selfie-veta`)
 
 Se a pasta estiver 100% vazia:
 ```bash
